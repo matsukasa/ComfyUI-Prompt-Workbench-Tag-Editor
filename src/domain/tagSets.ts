@@ -343,5 +343,33 @@ export function summarizeTagSetChanges(before: TagSetDocument, after: TagSetDocu
   for (const id of beforeCategories.keys()) {
     if (!afterCategories.has(id)) changedCategories++;
   }
-  return { movedTags, addedTags, deletedTags, renamedTags, changedCategories, duplicateDelta: 0 };
+  return {
+    movedTags,
+    addedTags,
+    deletedTags,
+    renamedTags,
+    changedCategories,
+    duplicateDelta: duplicateTagCount(after) - duplicateTagCount(before),
+  };
+}
+
+function duplicateTagCount(document: TagSetDocument): number {
+  // Mirror the catalog summary: count distinct tag texts (case-insensitive)
+  // that occur in more than one place across the whole document.
+  const counts = new Map<string, number>();
+  for (const major of document.majorCategories) {
+    for (const medium of major.mediumCategories) {
+      for (const small of medium.smallCategories) {
+        for (const setItem of small.sets) {
+          for (const tag of setItem.tags) {
+            const key = tag.toLocaleLowerCase();
+            counts.set(key, (counts.get(key) ?? 0) + 1);
+          }
+        }
+      }
+    }
+  }
+  let duplicates = 0;
+  for (const count of counts.values()) if (count >= 2) duplicates++;
+  return duplicates;
 }
