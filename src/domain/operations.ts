@@ -53,14 +53,13 @@ export function moveTags(
   const targetList = remaining
     .filter((tag) => tag.categoryId === targetCategoryId)
     .sort((a, b) => a.order - b.order);
-  const insertion = beforeUid
-    ? Math.max(
-        0,
-        targetList.findIndex((tag) => tag.uid === beforeUid),
-      )
+  const foundIndex = beforeUid
+    ? targetList.findIndex((tag) => tag.uid === beforeUid)
     : targetList.length;
+  // 挿入先が見つからない場合は、先頭ではなく末尾へ入れる。
+  const insertion = foundIndex < 0 ? targetList.length : foundIndex;
   moving.forEach((tag) => (tag.categoryId = targetCategoryId));
-  targetList.splice(insertion < 0 ? targetList.length : insertion, 0, ...moving);
+  targetList.splice(insertion, 0, ...moving);
   targetList.forEach((tag, index) => (tag.order = index));
   result.tags = remaining.filter((tag) => tag.categoryId !== targetCategoryId).concat(targetList);
   normalizeTagOrders(result);
