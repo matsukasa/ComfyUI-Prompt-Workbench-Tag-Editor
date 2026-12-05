@@ -5,6 +5,7 @@
 [![Tests](https://github.com/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor/actions/workflows/test.yml/badge.svg)](https://github.com/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor/actions/workflows/test.yml)
 [![Stars](https://img.shields.io/github/stars/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor)](https://github.com/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor/stargazers)
 [![Bluesky Followers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpublic.api.bsky.app%2Fxrpc%2Fapp.bsky.actor.getProfile%3Factor%3Dmatsukasa0608.bsky.social&query=%24.followersCount&label=Bluesky%20Followers&logo=bluesky)](https://bsky.app/profile/matsukasa0608.bsky.social)
+[![Last Commit](https://img.shields.io/github/last-commit/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor)](https://github.com/matsukasa/ComfyUI-Prompt-Workbench-Tag-Editor/commits)
 
 A local browser app for organising the tag catalogue and tag sets used by `ComfyUI-Prompt-Workbench`.
 
